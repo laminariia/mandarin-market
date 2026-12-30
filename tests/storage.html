@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мандарин · проверка сохранения</title>
+<link rel="icon" href="../orange.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../market.css">
+<main class="frame">
+  <h1 class="lead">Проверка сохранения</h1>
+  <p role="status">Проверяем временную базу…</p>
+  <p><a href="../">Открыть игру</a></p>
+</main>
+<script type="module">
+  const status = document.querySelector('[role=status]')
+  try {
+    await import('./storage.test.mjs')
+    status.textContent = 'Готово. Проверки IndexedDB пройдены.'
+  } catch (error) {
+    status.textContent = 'Ошибка проверки. ' + error.message
+  }
+</script>
+</html>
